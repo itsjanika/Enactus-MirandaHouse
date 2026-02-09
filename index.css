@@ -1,0 +1,333 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enactus Miranda House Design System
+   Primary: Golden Yellow - Energy, Innovation, Impact
+   Base: Deep Black - Professionalism, Power
+   Accent: Pure White - Clarity, Clean
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --enactus-yellow: 48 96% 49%;
+    --enactus-yellow-light: 48 100% 60%;
+    --enactus-yellow-dark: 45 100% 40%;
+    --enactus-black: 0 0% 4%;
+    --enactus-black-light: 0 0% 8%;
+    --enactus-white: 0 0% 100%;
+    --enactus-gray: 0 0% 60%;
+    --enactus-gray-dark: 0 0% 20%;
+
+    /* Semantic Tokens */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 48 96% 49%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 48 100% 60%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 48 96% 49%;
+
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-yellow: linear-gradient(135deg, hsl(48 96% 49%), hsl(45 100% 40%));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 4%), hsl(0 0% 8%));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 0%) 0%, hsl(0 0% 6%) 50%, hsl(0 0% 0%) 100%);
+
+    /* Shadows */
+    --shadow-yellow: 0 4px 30px -5px hsl(48 96% 49% / 0.3);
+    --shadow-card: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 48 96% 49%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 48 96% 49%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 48 96% 49%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 48 100% 60%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 48 96% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* Yellow accent text */
+  .text-yellow {
+    @apply text-primary;
+  }
+
+  /* Yellow gradient background */
+  .bg-gradient-yellow {
+    background: var(--gradient-yellow);
+  }
+
+  /* Hero gradient */
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Yellow glow effect */
+  .glow-yellow {
+    box-shadow: var(--shadow-yellow);
+  }
+
+  /* Card with shadow */
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Heading styles */
+  .heading-xl {
+    @apply text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight;
+  }
+
+  .heading-lg {
+    @apply text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight;
+  }
+
+  .heading-md {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight;
+  }
+
+  .heading-sm {
+    @apply text-2xl sm:text-3xl font-bold tracking-tight;
+  }
+
+  /* Yellow underline decoration */
+  .yellow-underline {
+    @apply relative inline-block;
+  }
+
+  .yellow-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-1 bg-primary;
+  }
+
+  /* Animated yellow bar */
+  .animated-bar {
+    @apply h-1 bg-primary origin-left transition-transform duration-300;
+  }
+
+  /* Navigation link style */
+  .nav-link {
+    @apply relative text-foreground/80 hover:text-primary transition-colors duration-200;
+  }
+
+  .nav-link.active {
+    @apply text-primary;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Social icon hover */
+  .social-icon {
+    @apply w-10 h-10 flex items-center justify-center rounded-full border border-border bg-secondary hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-300;
+  }
+
+  /* Project card hover effect */
+  .project-card {
+    @apply bg-card rounded-lg overflow-hidden border border-border transition-all duration-300 hover:border-primary hover:shadow-lg;
+  }
+
+  .project-card:hover {
+    box-shadow: var(--shadow-yellow);
+    transform: translateY(-4px);
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-accent font-semibold px-6 py-3 rounded-md transition-all duration-300;
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--shadow-yellow);
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold px-6 py-3 rounded-md transition-all duration-300;
+  }
+
+  /* Form input style */
+  .form-input {
+    @apply bg-secondary border border-border rounded-md px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200;
+  }
+
+  /* Badge style */
+  .badge-yellow {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/20 text-primary border border-primary/30;
+  }
+
+  /* Divider with yellow accent */
+  .divider-yellow {
+    @apply flex items-center gap-4;
+  }
+
+  .divider-yellow::before,
+  .divider-yellow::after {
+    content: '';
+    @apply flex-1 h-px bg-border;
+  }
+}
+
+@layer utilities {
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-delay {
+    animation: fade-in 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.6s ease-out forwards;
+  }
+
+  /* Stagger children */
+  .stagger-children > * {
+    opacity: 0;
+    animation: fade-in-up 0.5s ease-out forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+  /* Yellow text gradient */
+  .text-gradient-yellow {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-yellow);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
